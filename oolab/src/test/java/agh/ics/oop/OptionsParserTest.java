@@ -1,49 +1,51 @@
 package agh.ics.oop;
 import agh.ics.oop.model.MoveDirection;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import java.util.List;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class OptionsParserTest {
+
     @Test
     void shouldParseValidDirections() {
         // given
         String[] args = {"f", "b", "r", "l"};
-        MoveDirection[] expected = {
+        List<MoveDirection> expected = List.of(
                 MoveDirection.FORWARD,
                 MoveDirection.BACKWARD,
                 MoveDirection.RIGHT,
                 MoveDirection.LEFT
-        };
+        );
         // when
-        MoveDirection[] result = OptionsParser.parse(args);
+        List<MoveDirection> result = OptionsParser.parse(args);
         // then
-        assertArrayEquals(expected, result);
+        assertEquals(expected, result);
     }
 
     @Test
     void shouldReturnEmptyArrayForEmptyArgs() {
         // given
         String[] args = {};
-        MoveDirection[] expected = {};
+        List<MoveDirection> expected = List.of();
         // when
-        MoveDirection[] result = OptionsParser.parse(args);
+        List<MoveDirection> result = OptionsParser.parse(args);
         // then
-        assertArrayEquals(expected, result);
+        assertEquals(expected, result);
     }
 
     @Test
     void shouldIgnoreInvalidInputs() {
         // given
         String[] args = {"f", "asd", "b", "123", "r", " ", "x", "l"};
-        MoveDirection[] expected = {
+        List<MoveDirection> expected = List.of(
                 MoveDirection.FORWARD,
                 MoveDirection.BACKWARD,
                 MoveDirection.RIGHT,
                 MoveDirection.LEFT
-        };
+        );
         // when
-        MoveDirection[] result = OptionsParser.parse(args);
+        List<MoveDirection> result = OptionsParser.parse(args);
         // then
-        assertArrayEquals(expected, result);
+        assertEquals(expected, result);
     }
 }
