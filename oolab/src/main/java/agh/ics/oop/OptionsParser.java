@@ -1,34 +1,19 @@
 package agh.ics.oop;
 import agh.ics.oop.model.MoveDirection;
+import java.util.ArrayList;
+import java.util.List;
 
 public class OptionsParser {
-    public static MoveDirection[] parse(String[] args) {
-        int counter = 0;
+    public static List<MoveDirection> parse(String[] args) {
+        List<MoveDirection> directions = new ArrayList<>();
+
         for (String arg : args) {
             switch (arg) {
-                case "f", "b", "r", "l" -> counter++;
-            }
-        }
-        MoveDirection[] directions = new MoveDirection[counter];
-        int index = 0;
-        for (String arg : args) {
-            switch (arg) {
-                case "f" -> {
-                    directions[index] = MoveDirection.FORWARD;
-                    index++;
-                }
-                case "b" -> {
-                    directions[index] = MoveDirection.BACKWARD;
-                    index++;
-                }
-                case "r" -> {
-                    directions[index] = MoveDirection.RIGHT;
-                    index++;
-                }
-                case "l" -> {
-                    directions[index] = MoveDirection.LEFT;
-                    index++;
-                }
+                case "f" -> directions.add(MoveDirection.FORWARD);
+                case "b" -> directions.add(MoveDirection.BACKWARD);
+                case "r" -> directions.add(MoveDirection.RIGHT);
+                case "l" -> directions.add(MoveDirection.LEFT);
+                default -> {}
             }
         }
         return directions;
