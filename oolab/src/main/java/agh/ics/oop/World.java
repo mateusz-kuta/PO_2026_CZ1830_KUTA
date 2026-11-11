@@ -3,6 +3,8 @@ import agh.ics.oop.model.MoveDirection;
 import agh.ics.oop.model.RectangularMap;
 import agh.ics.oop.model.WorldMap;
 import agh.ics.oop.model.Vector2d;
+import agh.ics.oop.model.TextMap;
+import agh.ics.oop.model.Animal;
 import java.util.List;
 
 public class World {
@@ -10,12 +12,16 @@ public class World {
         System.out.println("Start");
 
         List<MoveDirection> directions = OptionsParser.parse(args);
-        List<Vector2d> positions = List.of(new Vector2d(2,2), new Vector2d(3,4));
+        List<Animal> animals = List.of(new Animal(new Vector2d(2,2)), new Animal(new Vector2d(3,4)));
 
-        WorldMap map = new RectangularMap(5, 5);
-
-        Simulation simulation = new Simulation(positions, directions, map);
+        WorldMap<Animal, Vector2d> map = new RectangularMap(5, 5);
+        Simulation<Animal, Vector2d> simulation = new Simulation<>(animals, directions, map);
         simulation.run();
+
+        List<String> texts = List.of("Ala", "ma", "sowoniedźwiedzia");
+        WorldMap<String, Integer> textMap = new TextMap();
+        Simulation<String, Integer> textSimulation = new Simulation<>(texts, directions, textMap);
+        textSimulation.run();
 
         System.out.println("Stop");
     }
