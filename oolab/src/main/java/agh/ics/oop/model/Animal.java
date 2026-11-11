@@ -28,7 +28,7 @@ public class Animal {
         return this.position.equals(position);
     }
 
-    public void move(MoveDirection direction, MoveValidator validator) {
+    public void move(MoveDirection direction, MoveValidator<Vector2d> validator) {
         switch (direction) {
             case RIGHT -> {
                 this.orientation = this.orientation.next();
