@@ -1,7 +1,5 @@
 package agh.ics.oop.model;
-
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -13,7 +11,6 @@ class RectangularMapTest {
     void shouldCorrectlyDetectBoundsInCanMoveTo() {
         // given
         WorldMap map = new RectangularMap(5, 5);
-
         // when & then
         assertTrue(map.canMoveTo(new Vector2d(0, 0)));
         assertTrue(map.canMoveTo(new Vector2d(4, 4)));
