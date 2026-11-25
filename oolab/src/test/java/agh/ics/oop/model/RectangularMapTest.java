@@ -1,9 +1,6 @@
 package agh.ics.oop.model;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 class RectangularMapTest {
 
@@ -28,9 +25,8 @@ class RectangularMapTest {
         WorldMap map = new RectangularMap(5, 5);
         Animal animal = new Animal(new Vector2d(2, 2));
         // when
-        boolean placed = map.place(animal);
+        map.place(animal);
         // then
-        assertTrue(placed);
         assertTrue(map.isOccupied(new Vector2d(2, 2)));
         assertEquals(animal, map.objectAt(new Vector2d(2, 2)));
     }
@@ -40,10 +36,8 @@ class RectangularMapTest {
         // given
         WorldMap map = new RectangularMap(5, 5);
         Animal animal = new Animal(new Vector2d(5, 5));
-        // when
-        boolean placed = map.place(animal);
-        // then
-        assertFalse(placed);
+        // when & then
+        assertThrows(IllegalArgumentException.class, () -> map.place(animal));
         assertFalse(map.isOccupied(new Vector2d(5, 5)));
         assertNull(map.objectAt(new Vector2d(5, 5)));
     }
@@ -55,13 +49,12 @@ class RectangularMapTest {
         Animal firstAnimal = new Animal(new Vector2d(2, 2));
         Animal secondAnimal = new Animal(new Vector2d(2, 2));
         // when
-        boolean firstPlaced = map.place(firstAnimal);
-        boolean secondPlaced = map.place(secondAnimal);
+        map.place(firstAnimal);
         // then
-        assertTrue(firstPlaced);
-        assertFalse(secondPlaced);
+        assertThrows(IllegalArgumentException.class, () -> map.place(secondAnimal));
         assertEquals(firstAnimal, map.objectAt(new Vector2d(2, 2)));
     }
+
 
     @Test
     void shouldMoveAnimalAndUpdatePositionInMap() {

@@ -31,24 +31,19 @@ public class GrassField extends AbstractWorldMap {
         return grasses.get(position);
     }
 
-    public String toString() {
+    @Override
+    protected Boundary getCurrentBounds() {
+        Collection<WorldElement> elements = getElements();
+        if (elements.isEmpty()) {
+            return new Boundary(new Vector2d(0, 0), new Vector2d(0, 0));
+        }
         Vector2d lowerLeft = new Vector2d(Integer.MAX_VALUE, Integer.MAX_VALUE);
         Vector2d upperRight = new Vector2d(Integer.MIN_VALUE, Integer.MIN_VALUE);
-
-        for (Vector2d pos : animals.keySet()) {
-            lowerLeft = lowerLeft.lowerLeft(pos);
-            upperRight = upperRight.upperRight(pos);
+        for (WorldElement element : elements) {
+            lowerLeft = lowerLeft.lowerLeft(element.getPosition());
+            upperRight = upperRight.upperRight(element.getPosition());
         }
-        for (Vector2d pos : grasses.keySet()) {
-            lowerLeft = lowerLeft.lowerLeft(pos);
-            upperRight = upperRight.upperRight(pos);
-        }
-
-        if (animals.isEmpty() && grasses.isEmpty()) {
-            return visualizer.draw(new Vector2d(0, 0), new Vector2d(0, 0));
-        }
-
-        return visualizer.draw(lowerLeft, upperRight);
+        return new Boundary(lowerLeft, upperRight);
     }
 
     @Override

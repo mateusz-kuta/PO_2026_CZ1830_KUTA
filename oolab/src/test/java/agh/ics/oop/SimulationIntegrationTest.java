@@ -2,6 +2,7 @@ package agh.ics.oop;
 import agh.ics.oop.model.Animal;
 import agh.ics.oop.model.MoveDirection;
 import agh.ics.oop.model.RectangularMap;
+import agh.ics.oop.model.UnsupportedParameterException;
 import agh.ics.oop.model.Vector2d;
 import agh.ics.oop.model.WorldMap;
 import org.junit.jupiter.api.Test;
@@ -12,23 +13,24 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class SimulationIntegrationTest {
 
     @Test
-    void shouldIgnoreInvalidInputs() {
+    void shouldSkipAnimalsPlacedOutsideBoundsButContinueSimulation() throws UnsupportedParameterException {
         // given
-        String[] args = {"invalid", "f", "0", "   ", "r", "wrong"};
+        String[] args = {"f", "r", "f"};
         List<MoveDirection> directions = OptionsParser.parse(args);
-        List<Vector2d> positions = List.of(new Vector2d(2, 2));
+        List<Vector2d> positions = List.of(new Vector2d(2, 2), new Vector2d(10, 10));
         WorldMap map = new RectangularMap(5, 5);
         // when
         Simulation simulation = new Simulation(positions, directions, map);
         simulation.run();
         // then
+        assertEquals(1, simulation.getAnimals().size());
         Animal animal = simulation.getAnimals().getFirst();
-        assertTrue(animal.isAt(new Vector2d(2, 3)));
-        assertEquals(">", animal.toString());
+        assertTrue(animal.isAt(new Vector2d(3, 3)));
     }
 
+
     @Test
-    void shouldHandleEmptyInput() {
+    void shouldHandleEmptyInput() throws UnsupportedParameterException {
         // given
         String[] args = {};
         List<MoveDirection> directions = OptionsParser.parse(args);
@@ -43,8 +45,9 @@ public class SimulationIntegrationTest {
         assertEquals("^", animal.toString());
     }
 
+
     @Test
-    void shouldCorrectlyChangeOrientationTurningRight() {
+    void shouldCorrectlyChangeOrientationTurningRight() throws UnsupportedParameterException {
         // given
         String[] args = {"r", "r", "r"};
         List<MoveDirection> directions = OptionsParser.parse(args);
@@ -60,7 +63,7 @@ public class SimulationIntegrationTest {
     }
 
     @Test
-    void shouldCorrectlyChangeOrientationTurningLeft() {
+    void shouldCorrectlyChangeOrientationTurningLeft() throws UnsupportedParameterException {
         // given
         String[] args = {"l", "l"};
         List<MoveDirection> directions = OptionsParser.parse(args);
@@ -76,7 +79,7 @@ public class SimulationIntegrationTest {
     }
 
     @Test
-    void shouldCorrectlyMoveForwardAndBackward() {
+    void shouldCorrectlyMoveForwardAndBackward() throws UnsupportedParameterException {
         // given
         String[] args = {"f", "r", "f", "b", "l", "b"};
         List<MoveDirection> directions = OptionsParser.parse(args);
@@ -92,7 +95,7 @@ public class SimulationIntegrationTest {
     }
 
     @Test
-    void shouldRespectUpperBoundaries() {
+    void shouldRespectUpperBoundaries() throws UnsupportedParameterException {
         // given
         String[] args = {"f", "f", "r", "f", "f"};
         List<MoveDirection> directions = OptionsParser.parse(args);
@@ -108,7 +111,7 @@ public class SimulationIntegrationTest {
     }
 
     @Test
-    void shouldRespecLowerBoundaries() {
+    void shouldRespecLowerBoundaries() throws UnsupportedParameterException {
         // given
         String[] args = {"b", "b", "b", "r", "b", "b", "b"};
         List<MoveDirection> directions = OptionsParser.parse(args);

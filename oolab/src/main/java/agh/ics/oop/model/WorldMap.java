@@ -15,10 +15,9 @@ public interface WorldMap extends MoveValidator {
      * Place a new animal on the map.
      *
      * @param animal The animal to be placed on the map.
-     * @return True if the animal was placed. The rules for valid placement are the same as for movement.
      */
 
-    boolean place(Animal animal);
+    void place(Animal animal);
 
     /**
      * Moves an animal (if it is present on the map) according to specified direction.
@@ -48,4 +47,8 @@ public interface WorldMap extends MoveValidator {
     WorldElement objectAt(Vector2d position);
 
     Collection<WorldElement> getElements();
+
+    void addListener(MapChangeListener listener);
+
+    void removeListener(MapChangeListener listener);
 }

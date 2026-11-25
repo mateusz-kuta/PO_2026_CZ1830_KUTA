@@ -1,10 +1,12 @@
 package agh.ics.oop;
 import agh.ics.oop.model.MoveDirection;
+import agh.ics.oop.model.UnsupportedParameterException;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class OptionsParser {
-    public static List<MoveDirection> parse(String[] args) {
+    public static List<MoveDirection> parse(String[] args) throws UnsupportedParameterException {
         List<MoveDirection> directions = new ArrayList<>();
 
         for (String arg : args) {
@@ -13,7 +15,7 @@ public class OptionsParser {
                 case "b" -> directions.add(MoveDirection.BACKWARD);
                 case "r" -> directions.add(MoveDirection.RIGHT);
                 case "l" -> directions.add(MoveDirection.LEFT);
-                default -> {}
+                default -> throw new UnsupportedParameterException(arg);
             }
         }
         return directions;
