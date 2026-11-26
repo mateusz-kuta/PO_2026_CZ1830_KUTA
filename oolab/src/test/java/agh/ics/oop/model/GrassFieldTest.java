@@ -24,9 +24,8 @@ class GrassFieldTest {
         WorldMap map = new GrassField(5);
         Animal animal = new Animal(new Vector2d(-5, -10));
         // when
-        boolean placed = map.place(animal);
+        map.place(animal);
         // then
-        assertTrue(placed);
         assertTrue(map.isOccupied(new Vector2d(-5, -10)));
         assertEquals(animal, map.objectAt(new Vector2d(-5, -10)));
     }
@@ -38,11 +37,9 @@ class GrassFieldTest {
         Animal firstAnimal = new Animal(new Vector2d(2, 2));
         Animal secondAnimal = new Animal(new Vector2d(2, 2));
         // when
-        boolean firstPlaced = map.place(firstAnimal);
-        boolean secondPlaced = map.place(secondAnimal);
+        map.place(firstAnimal);
         // then
-        assertTrue(firstPlaced);
-        assertFalse(secondPlaced);
+        assertThrows(IllegalArgumentException.class, () -> map.place(secondAnimal));
         assertEquals(firstAnimal, map.objectAt(new Vector2d(2, 2)));
     }
 

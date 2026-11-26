@@ -1,23 +1,22 @@
 package agh.ics.oop.model;
-
 import agh.ics.oop.model.util.MapVisualizer;
-import java.util.Collection;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public abstract class AbstractWorldMap implements WorldMap {
     protected final Map<Vector2d, Animal> animals = new HashMap<>();
     protected final MapVisualizer visualizer = new MapVisualizer(this);
+    private final List<MapChangeListener> listeners = new ArrayList<>();
 
     @Override
-    public boolean place(Animal animal) {
+    public void place(Animal animal) {
         Vector2d position = animal.getPosition();
         if (canMoveTo(position)) {
             animals.put(position, animal);
-            return true;
+            mapChanged("Animal placed at " + position);
         }
-        return false;
+        else {
+            throw new IllegalArgumentException("Position " + position + " is not correct");
+        }
     }
 
     @Override
@@ -27,6 +26,7 @@ public abstract class AbstractWorldMap implements WorldMap {
             animals.remove(oldPosition);
             animal.move(direction, this);
             animals.put(animal.getPosition(), animal);
+            mapChanged("Animal moved from " + oldPosition + " to " + animal.getPosition() + " (" + direction + ")");
         }
     }
 
@@ -46,7 +46,29 @@ public abstract class AbstractWorldMap implements WorldMap {
     }
 
     @Override
+    public String toString() {
+        Boundary bounds = getCurrentBounds();
+        return visualizer.draw(bounds.lowerLeft(), bounds.upperRight());
+    }
+
+    @Override
     public Collection<WorldElement> getElements() {
         return new ArrayList<>(animals.values());
+    }
+
+    protected abstract Boundary getCurrentBounds();
+
+    public void addListener(MapChangeListener listener) {
+        listeners.add(listener);
+    }
+
+    public void removeListener(MapChangeListener listener) {
+        listeners.remove(listener);
+    }
+
+    private void mapChanged(String message) {
+        for (MapChangeListener listener : listeners) {
+            listener.mapChanged(this, message);
+        }
     }
 }

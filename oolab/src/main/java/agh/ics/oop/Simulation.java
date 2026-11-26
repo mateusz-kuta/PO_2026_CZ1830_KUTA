@@ -21,8 +21,11 @@ public class Simulation {
         if (positions != null) {
             for (Vector2d position : positions) {
                 Animal animal = new Animal(position);
-                if (this.map.place(animal)) {
+                try {
+                    this.map.place(animal);
                     this.animals.add(animal);
+                } catch(IllegalArgumentException exception) {
+                    System.out.println("Pominięto zwierzę: " + exception.getMessage());
                 }
             }
         }
@@ -32,17 +35,11 @@ public class Simulation {
         if (animals.isEmpty()) {
             return;
         }
-
-        System.out.println("Stan początkowy: ");
-        System.out.println(map);
-
         for (int i = 0; i < this.directions.size(); i++) {
             int index = i % this.animals.size();
             Animal currentAnimal = this.animals.get(index);
             MoveDirection direction = this.directions.get(i);
             map.move(currentAnimal, direction);
-            System.out.println("Ruch " + (i + 1) +  "(" + direction + ")" + " dla zwierzaka na indeksie " + index + ":");
-            System.out.println(map);
         }
     }
 
