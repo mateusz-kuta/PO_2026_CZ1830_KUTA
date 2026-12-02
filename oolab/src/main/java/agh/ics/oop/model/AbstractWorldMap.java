@@ -6,6 +6,7 @@ public abstract class AbstractWorldMap implements WorldMap {
     protected final Map<Vector2d, Animal> animals = new HashMap<>();
     protected final MapVisualizer visualizer = new MapVisualizer(this);
     private final List<MapChangeListener> listeners = new ArrayList<>();
+    private final UUID id = UUID.randomUUID();
 
     @Override
     public void place(Animal animal) {
@@ -26,7 +27,12 @@ public abstract class AbstractWorldMap implements WorldMap {
             animals.remove(oldPosition);
             animal.move(direction, this);
             animals.put(animal.getPosition(), animal);
-            mapChanged("Animal moved from " + oldPosition + " to " + animal.getPosition() + " (" + direction + ")");
+
+            if (oldPosition.equals(animal.getPosition())) {
+                mapChanged("Animal at " + oldPosition + " did not change position (" + direction + ")");
+            } else {
+                mapChanged("Animal moved from " + oldPosition + " to " + animal.getPosition() + " (" + direction + ")");
+            }
         }
     }
 
@@ -70,5 +76,10 @@ public abstract class AbstractWorldMap implements WorldMap {
         for (MapChangeListener listener : listeners) {
             listener.mapChanged(this, message);
         }
+    }
+
+    @Override
+    public UUID getId()  {
+        return id;
     }
 }
