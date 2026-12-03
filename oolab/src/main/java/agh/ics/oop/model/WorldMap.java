@@ -1,5 +1,5 @@
 package agh.ics.oop.model;
-
+import java.util.UUID;
 import java.util.Collection;
 
 /**
@@ -51,4 +51,6 @@ public interface WorldMap extends MoveValidator {
     void addListener(MapChangeListener listener);
 
     void removeListener(MapChangeListener listener);
+
+    UUID getId();
 }
