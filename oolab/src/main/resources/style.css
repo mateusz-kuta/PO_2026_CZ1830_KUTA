@@ -1,0 +1,24 @@
+.root {
+    -fx-background-color: #2f0b0b;
+}
+
+.label {
+    -fx-text-fill: #cdc3c3;
+    -fx-font-size: 15px;
+}
+
+.text-field {
+    -fx-background-radius: 8;
+    -fx-font-size: 15px;
+}
+
+.button {
+    -fx-background-color: #631717;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 6 18 6 18;
+}
+
+.button:hover {
+    -fx-background-color: #bd1212;
+}

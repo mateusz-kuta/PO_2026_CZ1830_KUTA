@@ -62,7 +62,7 @@ public abstract class AbstractWorldMap implements WorldMap {
         return new ArrayList<>(animals.values());
     }
 
-    protected abstract Boundary getCurrentBounds();
+    public abstract Boundary getCurrentBounds();
 
     public void addListener(MapChangeListener listener) {
         listeners.add(listener);
