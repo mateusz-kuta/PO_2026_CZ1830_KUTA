@@ -32,7 +32,7 @@ public class GrassField extends AbstractWorldMap {
     }
 
     @Override
-    protected Boundary getCurrentBounds() {
+    public Boundary getCurrentBounds() {
         Collection<WorldElement> elements = getElements();
         if (elements.isEmpty()) {
             return new Boundary(new Vector2d(0, 0), new Vector2d(0, 0));

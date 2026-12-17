@@ -33,10 +33,17 @@ public class Simulation implements Runnable {
 
     @Override
     public void run() {
+
         if (animals.isEmpty()) {
             return;
         }
         for (int i = 0; i < this.directions.size(); i++) {
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException exception) {
+                Thread.currentThread().interrupt();
+                return;
+            }
             int index = i % this.animals.size();
             Animal currentAnimal = this.animals.get(index);
             MoveDirection direction = this.directions.get(i);

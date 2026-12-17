@@ -53,4 +53,6 @@ public interface WorldMap extends MoveValidator {
     void removeListener(MapChangeListener listener);
 
     UUID getId();
+
+    Boundary getCurrentBounds();
 }
